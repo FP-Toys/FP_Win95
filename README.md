@@ -2,7 +2,7 @@
 
 Windows 95 running on a **Nokia 215 4G** (Unisoc UMS9117, Cortex-A7, 64 MB RAM, 240×320 screen).
 
-> This project is for fun only.
+> This project is for fun only and is not useful in any way.
 
 <p align="center">
   <img src="phone-win95.webp" alt="Windows 95 on Nokia 215 4G" height="400">
