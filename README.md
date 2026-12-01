@@ -1,6 +1,6 @@
 # FP_Win95
 
-Windows 95 running on a **Nokia 215 4G** — a $30 feature phone with a Unisoc UMS9117 SoC (Cortex-A7, 64 MB RAM, 240×320 screen).
+Windows 95 running on a **Nokia 215 4G** (Unisoc UMS9117, Cortex-A7, 64 MB RAM, 240×320 screen).
 
 Built on [Tiny386](https://github.com/hchunhui/tiny386), a small x86 PC emulator (i386/i486 with VGA, IDE disk, PS/2 keyboard and mouse), ported to the phone using the [FPDoom](https://github.com/ilyakurdyukov/fpdoom) bare-metal runtime.
 
@@ -72,28 +72,6 @@ make T117=1                     # build for UMS9117
 
 Requires the Android NDK toolchain. See `src/README_port.md` for details and Windows build instructions.
 
-## Repo structure
-
-```
-FP_Win95/
-├── README.md              This file
-├── LICENSE                BSD 3-Clause (Tiny386)
-├── tiny386.bin            Phone binary (bare-metal ARM)
-├── run_usb_win95.bat      Boot script (USB)
-├── run_pc_win95.bat       Run on PC (for testing)
-├── workdir/               Runtime files (BIOS, keymaps, config)
-├── maps/                  Keymaps for other UMS9117 phones
-├── sdcard/                Files for SD card boot
-├── pc/                    PC version of Tiny386 (for testing/installing Win95)
-├── src/                   Port source code and patches
-├── spd_dump.exe           USB loader tool
-├── t117_fdl1.bin          First-stage loader
-├── libc_server.exe        USB disk server
-├── fphelper_t117.exe      Helper tool
-├── unpac.exe              PAC unpacker
-└── libusb-1.0.dll         USB library
-```
-
 ## Credits
 
 - [Tiny386](https://github.com/hchunhui/tiny386) by Chunhui He — the x86 emulator (BSD 3-Clause)
@@ -105,4 +83,4 @@ FP_Win95/
 
 Tiny386: BSD 3-Clause ([`LICENSE`](LICENSE)).
 FPDoom runtime and loader tools: Unlicense (public domain).
-Our port code (`src/`): same as Tiny386 (BSD 3-Clause).
+Our port code (`src/`): GPL-3.0.
