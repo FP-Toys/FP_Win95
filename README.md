@@ -2,6 +2,10 @@
 
 Windows 95 running on a **Nokia 215 4G** (Unisoc UMS9117, Cortex-A7, 64 MB RAM, 240×320 screen).
 
+<p align="center">
+  <img src="phone-win95.webp" alt="Windows 95 on Nokia 215 4G" height="400">
+</p>
+
 Built on [Tiny386](https://github.com/hchunhui/tiny386), a small x86 PC emulator (i386/i486 with VGA, IDE disk, PS/2 keyboard and mouse), ported to the phone using the [FPDoom](https://github.com/ilyakurdyukov/fpdoom) bare-metal runtime.
 
 ## How it works
