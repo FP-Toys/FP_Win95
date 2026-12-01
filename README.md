@@ -16,7 +16,7 @@ PC (spd_dump) ──USB──▶ BootROM ──▶ t117_fdl1.bin ──▶ tiny3
                                                    SeaBIOS → Windows 95
 ```
 
-The hard disk image (`win95.img`) is served from the PC over USB. Writes go to a RAM snapshot (~45 MB capacity) and are lost on reboot. For persistent storage, boot from an SD card instead.
+The hard disk image (`win95.img`) is served from the PC over USB. Writes go to a RAM snapshot (~45 MB capacity) and are lost on reboot.
 
 ## Running
 
@@ -37,10 +37,6 @@ Windows starts in **mouse mode** (yellow square in the top-right corner). Press 
 
 Expect a slow boot — every file is read from the PC over USB. The display is 320×240 (VGA 640×480 scaled down 2:1).
 
-### Boot from SD card
-
-Copy the contents of `sdcard/` to a FAT32-formatted SD card. Place `win95.img` on the card. Boot the phone with the SD card inserted — no USB connection needed after the initial load.
-
 ## Keys
 
 `*` toggles between keyboard and mouse mode. The square in the top-right corner shows the current mode: **blue** = keyboard, **yellow** = mouse. It flashes white on each keypress.
@@ -59,27 +55,6 @@ Copy the contents of `sdcard/` to a FAT32-formatted SD card. Place `win95.img` o
 | Right softkey | Esc | Esc |
 | Power + 1–9, 0 | F1–F10 | F1–F10 |
 | Power + arrows | PgUp, PgDn, Home, End | PgUp, PgDn, Home, End |
-
-## Supported phones
-
-The `maps/` directory contains keymap and pinmap files for other UMS9117-based phones. To use a different phone, copy its `keymap.bin` and `pinmap.bin` to `workdir/`.
-
-| Phone | Directory |
-|---|---|
-| Nokia 215 4G (TA-1618) | Default in `workdir/` |
-| Nokia 225 4G (TA-1276/1278) | `maps/nokia_ta1276/`, `maps/nokia_ta1278/` |
-| Nokia 215 4G (TA-1474) | `maps/nokia_ta1474/` |
-| Nokia 220 4G (TA-1543/1553) | `maps/nokia_ta1543/`, `maps/nokia_ta1553/` |
-| Nokia 110 4G (TA-1381) | `maps/nokia_ta1381/` |
-| HMD 105 4G (TA-1711) | `maps/hmd_ta1711/` |
-| Cat B40 | `maps/cat_b40/` |
-| Philips E6500 | `maps/philips_e6500/` |
-| INOI 140/240/244/284 | `maps/inoi_140/` etc. |
-| Maxcom MM445 | `maps/maxcom_mm445/` |
-| iPro K6 | `maps/ipro_k6/` |
-| iTOP P100 | `maps/itop_p100/` |
-| Chakeyake T190 | `maps/chakeyake_t190/` |
-| BQ 1800L | `maps/bq_1800l/` |
 
 ## USB disk snapshot
 
@@ -124,7 +99,6 @@ FP_Win95/
 - [Tiny386](https://github.com/hchunhui/tiny386) by Chunhui He — the x86 emulator (BSD 3-Clause)
 - [FPDoom](https://github.com/ilyakurdyukov/fpdoom) by Ilya Kurdyukov — bare-metal runtime for feature phones (Unlicense)
 - [spreadtrum_flash](https://github.com/ilyakurdyukov/spreadtrum_flash) by Ilya Kurdyukov — USB loader tools (Unlicense)
-- [fplinux](https://github.com/fplinux/fplinux) — Linux on feature phones (our UMS9117 drivers are based on fplinux)
 - [SeaBIOS](https://www.seabios.org/) — x86 BIOS (LGPL-3.0)
 
 ## License
