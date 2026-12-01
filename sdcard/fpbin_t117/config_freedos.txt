@@ -1,0 +1,4 @@
+# Tiny386 for Nokia 215 4G (2024)
+# Files for the emulator are in the "tiny386" directory on the SD card.
+
+--bright 50 --rotate 3 --spi_mode 1 --bl_extra rgbw=0x14 --lcd 0x8888b6 --dir tiny386 tiny386 tiny386.ini

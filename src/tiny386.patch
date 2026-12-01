@@ -1,0 +1,90 @@
+diff --git a/ide.c b/ide.c
+index 2f5423e..dc292f9 100644
+--- a/ide.c
++++ b/ide.c
+@@ -1993,6 +1993,19 @@ static int bf_read_async(BlockDevice *bs,
+         return -1;
+     if (bf->mode == BF_MODE_SNAPSHOT) {
+         int i;
++#ifdef FPDOOM
++        /* one read for the whole range (slow file access over USB),
++           then the changed sectors on top */
++        fseeko(bf->f, bf->start_offset + sector_num * SECTOR_SIZE, SEEK_SET);
++        fread(buf, 1, n * SECTOR_SIZE, bf->f);
++        for(i = 0; i < n; i++) {
++            if (sector_num + i < bf->nb_sectors &&
++                bf->sector_table[sector_num + i])
++                memcpy(buf + i * SECTOR_SIZE,
++                       bf->sector_table[sector_num + i], SECTOR_SIZE);
++        }
++        return 0;
++#endif
+         for(i = 0; i < n; i++) {
+             if (!bf->sector_table[sector_num]) {
+                 fseeko(bf->f, sector_num * SECTOR_SIZE, SEEK_SET);
+@@ -2035,6 +2048,16 @@ static int bf_write_async(BlockDevice *bs,
+             for(i = 0; i < n; i++) {
+                 if (!bf->sector_table[sector_num]) {
+                     bf->sector_table[sector_num] = pcmalloc(SECTOR_SIZE);
++#ifdef FPDOOM
++                    if (!bf->sector_table[sector_num]) {
++                        static int warned;
++                        if (!warned) {
++                            warned = 1;
++                            fprintf(stderr, "!!! snapshot: out of memory\n");
++                        }
++                        return -1;
++                    }
++#endif
+                 }
+                 memcpy(bf->sector_table[sector_num], buf, SECTOR_SIZE);
+                 sector_num++;
+@@ -2360,6 +2383,11 @@ int ide_attach(IDEIFState *s, int drive, const char *filename)
+     } else {
+         bs = block_device_init(filename, BF_MODE_RW);
+     }
++#elif defined(FPDOOM)
++    /* set by the platform code: keep disk writes in RAM */
++    extern int ide_hdd_snapshot;
++    BlockDevice *bs = block_device_init(filename,
++            ide_hdd_snapshot ? BF_MODE_SNAPSHOT : BF_MODE_RW);
+ #else
+     BlockDevice *bs = block_device_init(filename, BF_MODE_RW);
+ #endif
+diff --git a/misc.c b/misc.c
+index 55ec0c9..caaa437 100644
+--- a/misc.c
++++ b/misc.c
+@@ -7,7 +7,22 @@
+ #include <errno.h>
+ #include <stdio.h>
+ 
+-#ifndef BUILD_ESP32
++#if defined(FPDOOM)
++/* feature phones: no serial console input */
++void CaptureKeyboardInput()
++{
++}
++
++static int ReadKBByte()
++{
++	return -1;
++}
++
++static int IsKBHit()
++{
++	return 0;
++}
++#elif !defined(BUILD_ESP32)
+ #if !defined(_WIN32) && !defined(__wasm__)
+ #include <sys/ioctl.h>
+ #include <termios.h>
+@@ -227,7 +242,7 @@ void u8250_reg_write(U8250 *uart, int off, uint8_t val)
+ 			uart->dll = val;
+ 			break;
+ 		} else {
+-#ifndef __wasm__
++#if !defined(__wasm__) && !defined(FPDOOM)
+ 			ssize_t r;
+ 			do {
+ 				r = write(uart->out_fd, &val, 1);
